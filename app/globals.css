@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Tes couleurs personnalisées Huminfos */
+  --color-brand-red: #E11D48;
+  --color-brand-dark: #0F172A;
+  --color-brand-light: #F8FAFC;
+  --color-brand-muted: #64748B;
+
+  /* Rayon de courbure des cartes (ton style signature) */
+  --radius-card: 2.5rem;
+  --radius-pill: 1rem;
+
+  /* Typographie pour le look "Newsroom" */
+  --font-heading: "Geist Sans", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Variables de base pour le mode clair/sombre */
+:root {
+  --background: #F8FAFC; /* brand-light */
+  --foreground: #0F172A; /* brand-dark */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #020617; /* Un bleu-noir profond pour le mode nuit */
+    --foreground: #F8FAFC;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Application globale */
+@layer base {
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen;
+    font-family: var(--font-heading);
+  }
+}
+
+/* Utilitaires personnalisés pour tes cartes */
+@layer components {
+  .huminfos-card {
+    @apply bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 
+           rounded-[--radius-card] shadow-xl hover:shadow-2xl transition-all duration-500;
+  }
+
+  .btn-primary {
+    @apply bg-brand-dark text-white px-8 py-4 rounded-[--radius-pill] 
+           font-black uppercase tracking-widest hover:bg-brand-red 
+           transition-all active:scale-95 shadow-lg;
+  }
 }
